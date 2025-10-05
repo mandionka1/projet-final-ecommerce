@@ -9,9 +9,9 @@ const Footer = () => {
         
         {/* Logo & Description */}
         <div>
-          <h2 className="text-2xl font-bold text-white mb-3">MbaShop</h2>
+          <h2 className="text-2xl font-bold text-white mb-3">CorreaShop</h2>
           <p>
-            Votre boutique en ligne pour montres, parfums et marques de chaussures.  
+            Votre boutique en ligne pour montres, parfums, chaussures, portables, casques et marques d'ordinateurs.  
             Achetez en toute sécurité et recevez vos produits rapidement.
           </p>
         </div>
@@ -43,7 +43,7 @@ const Footer = () => {
 
       {/* Bas du footer */}
       <div className="text-center text-gray-400 mt-10 border-t border-gray-700 pt-4">
-        © {new Date().getFullYear()} MbaShop. Tous droits réservés.
+        © {new Date().getFullYear()} CorreaShop. Tous droits réservés.
       </div>
     </footer>
   );

@@ -21,7 +21,7 @@ const Header = () => {
         {/* Logo */}
         <Link to="/" className="flex items-center gap-1">
           <img src={logo} alt="MbaShop Logo" className="h-4 w-auto" />
-          <span className="text-xl font-bold text-white">MbaShop</span>
+          <span className="text-xl font-bold text-white">CorreaShop</span>
         </Link>
 
         {/* Liens de navigation */}

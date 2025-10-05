@@ -29,10 +29,10 @@ const Apropos = () => {
 
           {/* Texte */}
           <div className="lg:w-1/2 flex flex-col justify-center">
-            <h1 className="text-4xl font-bold text-amber-900 mb-1">À propos de MbaShop</h1>
+            <h1 className="text-4xl font-bold text-amber-900 mb-1">À propos de CorreaShop</h1>
             <p className="text-gray-700 mb-1">
               Bienvenue sur <strong>MbaShop</strong>, votre boutique en ligne de confiance
-              pour les montres, parfums et chaussures de marques renommées. Nous nous
+              pour les montres, parfums, chaussures, portables, casques et ordinateurs de marques renommées. Nous nous
               engageons à offrir des produits de qualité, à des prix compétitifs, avec un
               service client irréprochable.
             </p>

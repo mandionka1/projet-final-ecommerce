@@ -1,5 +1,7 @@
-import React, { createContext, useState } from "react";
 
+  import React, { createContext, useState } from "react";
+
+// eslint-disable-next-line react-refresh/only-export-components
 export const SearchContext = createContext();
 
 export const SearchProvider = ({ children }) => {
@@ -13,4 +15,12 @@ export const SearchProvider = ({ children }) => {
 };
 
 
-export default SearchContext 
+export default SearchContext;
+
+
+
+
+
+
+
+
