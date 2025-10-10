@@ -45,7 +45,7 @@ const ProductCard = ({
 
   return (
     <div className="shadow-md rounded-lg overflow-hidden hover:shadow-lg transition duration-300 bg-white flex flex-col h-full">
-      <div className="w-full h-48 overflow-hidden">
+      <div className="w-full h-full overflow-hidden">
         <img
           src={image}
           alt={title}

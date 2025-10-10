@@ -1,79 +1,72 @@
-/*// services/api.js
-import axios from "axios";
 
-// Créer une instance Axios avec l'URL de base de ton backend
+import axios from 'axios';
+
 const api = axios.create({
-  baseURL: "http://localhost:5000/api", // modifie si ton backend est ailleurs
+  baseURL: 'http://localhost:5000/api',  // modifie selon l’URL de ton backend
+  withCredentials: true,  // si tu veux envoyer les cookies / sessions
   headers: {
-    "Content-Type": "application/json",
+    'Content-Type': 'application/json',
+    // tu peux ajouter d’autres headers si besoin (ex : Authorization)
   },
 });
 
-// Intercepteur pour ajouter automatiquement le token si connecté
-api.interceptors.request.use((config) => {
-  const token = localStorage.getItem("token");
-  if (token) {
-    config.headers.Authorization = `Bearer ${token}`;
+// Gestion des réponses / erreurs (intercepteurs)
+api.interceptors.response.use(
+  (response) => {
+    // si tout va bien, renvoie simplement la réponse
+    return response;
+  },
+  (error) => {
+    // tu peux gérer les erreurs globalement ici
+    console.error('API error:', error.response || error.message);
+    return Promise.reject(error);
   }
-  return config;
-});
-
-// Fonctions réutilisables pour le front-end
-
-// Produits
-export const getAllProducts = () => api.get("/products");
-export const getProductById = (id) => api.get(`/products/${id}`);
-
-// Catégories
-export const getAllCategories = () => api.get("/categories");
-
-// Authentification
-export const registerUser = (userData) => api.post("/auth/register", userData);
-export const loginUser = (credentials) => api.post("/auth/login", credentials);
-
-// Commandes / Panier (plus tard)
-export const createOrder = (orderData) => api.post("/orders", orderData);
-
-// Export de l’instance pour les requêtes personnalisées si besoin
-export default api;*/
+);
 
 
 
-
-// src/services/api.jsx
-export const api = {
-  get: async (url) => {
-    try {
-      const response = await fetch(url);
-      if (!response.ok) {
-        throw new Error('Network response was not ok');
-      }
-      return await response.json();
-    } catch (error) {
-      console.error('There was a problem with the fetch operation:', error);
-      throw error;
-    }
-  },
-
-  post: async (url, data) => {
-    try {
-      const response = await fetch(url, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(data),
-      });
-      if (!response.ok) {
-        throw new Error('Network response was not ok');
-      }
-      return await response.json();
-    } catch (error) {
-      console.error('There was a problem with the fetch operation:', error);
-      throw error;
-    }
-  },
-
-  // Ajoutez d'autres méthodes HTTP (PUT, DELETE) si nécessaire
+// Produits (liste, filtre par catégorie, détails)
+export const fetchProduits = (params = {}) => {
+  // params = { categorie: 'casques', page: 1, limit: 20, etc. }
+  return api.get('/produits', { params });
 };
+
+export const fetchProduitById = (id) => {
+  return api.get(`/produits/${id}`);
+};
+
+// Auth / Utilisateur
+export const loginUser = (credentials) => {
+  // credentials = { email, password }
+  return api.post('/auth/login', credentials);
+};
+
+export const logoutUser = () => {
+  return api.post('/auth/logout');
+};
+
+export const fetchCurrentUser = () => {
+  return api.get('/auth/me');
+};
+
+export const registerUser = (userData) => {
+  // userData = { nom, email, password, autres champs }
+  return api.post('/auth/register', userData);
+};
+
+// Panier / commandes
+export const submitOrder = (orderData) => {
+  // orderData = { userId, produits: [...], adresse, total, etc. }
+  return api.post('/commandes', orderData);
+};
+
+// Recherche (si tu veux faire une recherche côté backend)
+export const searchProduits = (keyword) => {
+  return api.get('/produits/search', {
+    params: { q: keyword },
+  });
+};
+
+// Export de l’instance axios par défaut
+export default api;
 
